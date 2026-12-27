@@ -163,9 +163,17 @@ if __name__ == "__main__":
         print("Additional seeds, FLOP cap")
         report(extra)
         if len(cap) == 9:
-            print("All six seeds, paired test BPC differences vs full")
+            both = cap | extra
+            print(
+                "All six seeds under the same matrix FLOP cap (lower test BPC is better)"
+            )
+            for mode in MODES:
+                final = [rows[-1] for rows in group(both, mode)]
+                work = mean(row["g"] for row in final)
+                score = mean(row["test_BPC"] for row in final)
+                print(f"{mode:10} {work:6.2f} GFLOP   {score:.4f} test BPC")
+            print("Paired test BPC differences vs full by seed")
             for mode in ("scheduled", "adaptive"):
-                both = cap | extra
                 delta = [
                     both[mode, i][-1]["test_BPC"] - both["full", i][-1]["test_BPC"]
                     for i in range(6)

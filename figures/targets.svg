@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" role="img" aria-labelledby="title desc">
-<title id="title">목표 검증 BPC에 따른 적응형 확장의 절감률</title>
-<desc id="desc">일반 학습 대비 행렬곱은 여섯 목표에서 모두 줄었고, 경과 시간은 3.40에서만 줄었다.</desc>
+<title id="title">Savings from adaptive widening vs. fixed width</title>
+<desc id="desc">Adaptive widening used fewer matrix FLOPs at all six targets. Only the 3.40 BPC run took less time.</desc>
 <rect width="680" height="430" fill="#faf9f6"/>
 <g font-family="IBM Plex Sans KR, Noto Sans CJK KR, sans-serif" fill="#211e19">
-<text x="22" y="34" font-size="22" fill="#211e19" text-anchor="start" font-weight="700">일반 학습 대비 적응형 확장의 절감률</text>
-<text x="22" y="65" font-size="16" fill="#211e19" text-anchor="start" font-weight="400">검증 BPC</text>
-<text x="405" y="65" font-size="16" fill="#11624c" text-anchor="start" font-weight="400">■ 행렬곱</text>
-<text x="525" y="65" font-size="16" fill="#a13b20" text-anchor="start" font-weight="400">■ 경과 시간</text>
+<text x="22" y="34" font-size="22" fill="#211e19" text-anchor="start" font-weight="700">Savings from adaptive widening vs. fixed width</text>
+<text x="22" y="65" font-size="16" fill="#211e19" text-anchor="start" font-weight="400">Validation BPC</text>
+<text x="350" y="65" font-size="16" fill="#11624c" text-anchor="start" font-weight="400">■ Matrix FLOPs</text>
+<text x="515" y="65" font-size="16" fill="#a13b20" text-anchor="start" font-weight="400">■ Elapsed time</text>
 <path d="M163.0 80L163.0 375" stroke="#dedbd4"/>
 <text x="163.0" y="399" font-size="15" fill="#5d5750" text-anchor="middle" font-weight="400">-20%</text>
 <path d="M256.0 80L256.0 375" stroke="#7b756e"/>
@@ -47,5 +47,5 @@
 <text x="298.8752593273324" y="346" font-size="16" fill="#11624c" text-anchor="start" font-weight="600">+7.9%</text>
 <rect x="205.56" y="351" width="50.44" height="14" fill="#a13b20"/>
 <text x="199.55676133689275" y="364" font-size="16" fill="#a13b20" text-anchor="end" font-weight="600">-10.8%</text>
-<text x="22" y="422" font-size="14" fill="#5d5750" text-anchor="start" font-weight="400">원실험 시드 3개 평균  ·  음수는 비용 증가</text>
+<text x="22" y="422" font-size="14" fill="#5d5750" text-anchor="start" font-weight="400">Original runs, 3 seeds  ·  Negative values mean higher cost</text>
 </g></svg>

@@ -37,9 +37,11 @@ class Records(unittest.TestCase):
         self.assertEqual(len(rows), 6)
         self.assertEqual([round(x, 1) for x in rows[0][-1]], [67.4, 15.1])
         self.assertEqual([round(x, 1) for x in rows[1][-1]], [31.8, -10.8])
-        self.assertEqual(
-            chart(), Path("figures/targets.svg").read_text(encoding="utf8")
-        )
+        for lang, filename in (("en", "targets.svg"), ("ko", "targets.ko.svg")):
+            with self.subTest(lang=lang):
+                self.assertEqual(
+                    chart(lang), (Path("figures") / filename).read_text(encoding="utf8")
+                )
 
 
 if __name__ == "__main__":
