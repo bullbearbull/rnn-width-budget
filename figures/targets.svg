@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" role="img" aria-labelledby="title desc">
+<title id="title">목표 검증 BPC에 따른 적응형 확장의 절감률</title>
+<desc id="desc">일반 학습 대비 행렬곱은 여섯 목표에서 모두 줄었고, 경과 시간은 3.40에서만 줄었다.</desc>
+<rect width="680" height="430" fill="#faf9f6"/>
+<g font-family="IBM Plex Sans KR, Noto Sans CJK KR, sans-serif" fill="#211e19">
+<text x="22" y="34" font-size="22" fill="#211e19" text-anchor="start" font-weight="700">일반 학습 대비 적응형 확장의 절감률</text>
+<text x="22" y="65" font-size="16" fill="#211e19" text-anchor="start" font-weight="400">검증 BPC</text>
+<text x="405" y="65" font-size="16" fill="#11624c" text-anchor="start" font-weight="400">■ 행렬곱</text>
+<text x="525" y="65" font-size="16" fill="#a13b20" text-anchor="start" font-weight="400">■ 경과 시간</text>
+<path d="M163.0 80L163.0 375" stroke="#dedbd4"/>
+<text x="163.0" y="399" font-size="15" fill="#5d5750" text-anchor="middle" font-weight="400">-20%</text>
+<path d="M256.0 80L256.0 375" stroke="#7b756e"/>
+<text x="256.0" y="399" font-size="15" fill="#5d5750" text-anchor="middle" font-weight="400">0%</text>
+<path d="M349.0 80L349.0 375" stroke="#dedbd4"/>
+<text x="349.0" y="399" font-size="15" fill="#5d5750" text-anchor="middle" font-weight="400">20%</text>
+<path d="M442.0 80L442.0 375" stroke="#dedbd4"/>
+<text x="442.0" y="399" font-size="15" fill="#5d5750" text-anchor="middle" font-weight="400">40%</text>
+<path d="M535.0 80L535.0 375" stroke="#dedbd4"/>
+<text x="535.0" y="399" font-size="15" fill="#5d5750" text-anchor="middle" font-weight="400">60%</text>
+<text x="30" y="110" font-size="18" fill="#211e19" text-anchor="start" font-weight="600">3.40</text>
+<rect x="256.00" y="88" width="313.60" height="14" fill="#11624c"/>
+<text x="575.6025361298189" y="101" font-size="16" fill="#11624c" text-anchor="start" font-weight="600">+67.4%</text>
+<rect x="256.00" y="106" width="70.11" height="14" fill="#a13b20"/>
+<text x="332.10761935464575" y="119" font-size="16" fill="#a13b20" text-anchor="start" font-weight="600">+15.1%</text>
+<text x="30" y="159" font-size="18" fill="#211e19" text-anchor="start" font-weight="600">3.20</text>
+<rect x="256.00" y="137" width="147.95" height="14" fill="#11624c"/>
+<text x="409.95253922309405" y="150" font-size="16" fill="#11624c" text-anchor="start" font-weight="600">+31.8%</text>
+<rect x="205.66" y="155" width="50.34" height="14" fill="#a13b20"/>
+<text x="199.66463916439372" y="168" font-size="16" fill="#a13b20" text-anchor="end" font-weight="600">-10.8%</text>
+<text x="30" y="208" font-size="18" fill="#211e19" text-anchor="start" font-weight="600">3.10</text>
+<rect x="256.00" y="186" width="72.21" height="14" fill="#11624c"/>
+<text x="334.2142148403476" y="199" font-size="16" fill="#11624c" text-anchor="start" font-weight="600">+15.5%</text>
+<rect x="177.58" y="204" width="78.42" height="14" fill="#a13b20"/>
+<text x="171.58146785811573" y="217" font-size="16" fill="#a13b20" text-anchor="end" font-weight="600">-16.9%</text>
+<text x="30" y="257" font-size="18" fill="#211e19" text-anchor="start" font-weight="600">3.00</text>
+<rect x="256.00" y="235" width="24.35" height="14" fill="#11624c"/>
+<text x="286.35205801013973" y="248" font-size="16" fill="#11624c" text-anchor="start" font-weight="600">+5.2%</text>
+<rect x="162.76" y="253" width="93.24" height="14" fill="#a13b20"/>
+<text x="156.75767607243546" y="266" font-size="16" fill="#a13b20" text-anchor="end" font-weight="600">-20.1%</text>
+<text x="30" y="306" font-size="18" fill="#211e19" text-anchor="start" font-weight="600">2.95</text>
+<rect x="256.00" y="284" width="8.90" height="14" fill="#11624c"/>
+<text x="270.9047827624988" y="297" font-size="16" fill="#11624c" text-anchor="start" font-weight="600">+1.9%</text>
+<rect x="163.28" y="302" width="92.72" height="14" fill="#a13b20"/>
+<text x="157.27921621650847" y="315" font-size="16" fill="#a13b20" text-anchor="end" font-weight="600">-19.9%</text>
+<text x="30" y="355" font-size="18" fill="#211e19" text-anchor="start" font-weight="600">2.90</text>
+<rect x="256.00" y="333" width="36.88" height="14" fill="#11624c"/>
+<text x="298.8752593273324" y="346" font-size="16" fill="#11624c" text-anchor="start" font-weight="600">+7.9%</text>
+<rect x="205.56" y="351" width="50.44" height="14" fill="#a13b20"/>
+<text x="199.55676133689275" y="364" font-size="16" fill="#a13b20" text-anchor="end" font-weight="600">-10.8%</text>
+<text x="22" y="422" font-size="14" fill="#5d5750" text-anchor="start" font-weight="400">원실험 시드 3개 평균  ·  음수는 비용 증가</text>
+</g></svg>

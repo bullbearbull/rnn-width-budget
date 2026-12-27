@@ -1,0 +1,43 @@
+train 892288 targets shift ok
+val 111488 targets shift ok
+test 111488 targets shift ok
+lm full end mean [1784576.0, 352.651378688, 10.055332897999998, 2.97981919043515]
+lm adaptive end mean [1784576.0, 193.019097088, 7.229630300333308, 3.0650522821641095]
+lm scheduled end mean [1784576.0, 182.938822656, 6.40926682833333, 3.0686010265880905]
+budget adaptive end mean [2565344.0, 347.306446848, 11.712147565666669, 2.9454643649973]
+test_BPC [-0.042887 -0.041484 -0.018694] mean -0.034355 sd 0.013581 relative % -1.1529
+seconds [1.809928 1.791666 1.36885 ] mean 1.656815 sd 0.249551 relative % 16.477
+g [-5.344932 -5.344932 -5.344932] mean -5.344932 sd 0.0 relative % -1.5156
+test_BPC [0.074413 0.076523 0.104763] mean 0.085233 sd 0.016946 relative % 2.8603
+seconds [-2.343538 -2.992394 -3.141175] mean -2.825703 sd 0.424141 relative % -28.1015
+g [-159.632282 -159.632282 -159.632282] mean -159.632282 sd 0.0 relative % -45.2663
+test_BPC [-0.008748 -0.000608 -0.001291] mean -0.003549 sd 0.004516 relative % -0.1156
+seconds [0.669507 0.830118 0.961466] mean 0.820363 sd 0.146224 relative % 12.7996
+g [10.080274 10.080274 10.080274] mean 10.080274 sd 0.0 relative % 5.5102
+target 3.4
+full checks [3, 3, 3] GFLOP,seconds [66.12925  1.84576] saved % [0. 0.] time saved per seed % [0. 0. 0.]
+extended checks [6, 7, 7] GFLOP,seconds [21.53075  1.56748] saved % [67.4414 15.0769] time saved per seed % [28.382  0.381 16.003]
+short checks [6, 7, 7] GFLOP,seconds [21.53075  1.64469] saved % [67.4414 10.8936] time saved per seed % [16.236 -0.087 16.364]
+scheduled checks [6, 6, 6] GFLOP,seconds [21.21867  1.34823] saved % [67.9133 26.9551] time saved per seed % [21.308 30.018 29.748]
+target 3.2
+full checks [6, 6, 6] GFLOP,seconds [132.24901   3.68533] saved % [0. 0.] time saved per seed % [0. 0. 0.]
+extended checks [11, 11, 12] GFLOP,seconds [90.17035  4.08426] saved % [ 31.8178 -10.8248] time saved per seed % [-15.031  -9.394  -8.105]
+short checks [11, 11, 12] GFLOP,seconds [90.17035  4.16682] saved % [ 31.8178 -13.0651] time saved per seed % [-12.612  -9.835 -16.604]
+scheduled checks [11, 11, 12] GFLOP,seconds [80.09008  3.45652] saved % [39.4399  6.2087] time saved per seed % [ 2.956 15.12   0.824]
+target 3.1
+full checks [8, 8, 8] GFLOP,seconds [176.32569   4.95137] saved % [0. 0.] time saved per seed % [0. 0. 0.]
+extended checks [13, 14, 15] GFLOP,seconds [148.94242   5.78638] saved % [ 15.5299 -16.8642] time saved per seed % [-11.273 -18.696 -20.512]
+short checks [13, 14, 15] GFLOP,seconds [148.94242   5.87671] saved % [ 15.5299 -18.6884] time saved per seed % [-12.09  -14.807 -29.081]
+scheduled checks [13, 14, 14] GFLOP,seconds [131.51603   4.92733] saved % [25.413   0.4856] time saved per seed % [-0.82   2.419 -0.179]
+target 3.0
+full checks [11, 11, 11] GFLOP,seconds [242.45494   6.9145 ] saved % [0. 0.] time saved per seed % [0. 0. 0.]
+extended checks [17, 18, 18] GFLOP,seconds [229.75757   8.301  ] saved % [  5.237  -20.0521] time saved per seed % [-18.775 -25.345 -16.134]
+target 2.95
+full checks [13, 13, 12] GFLOP,seconds [279.19025   7.96812] saved % [0. 0.] time saved per seed % [0. 0. 0.]
+extended checks [19, 20, 20] GFLOP,seconds [273.84373   9.55696] saved % [  1.915 -19.94 ] time saved per seed % [-16.281 -20.823 -22.704]
+target 2.9
+full checks [15, 16, 16] GFLOP,seconds [345.30527   9.81238] saved % [0. 0.] time saved per seed % [0. 0. 0.]
+extended checks [21, 21, 23] GFLOP,seconds [317.92199  10.87683] saved % [  7.9302 -10.848 ] time saved per seed % [-13.478  -5.832 -13.337]
+full 10s [(16.0, 2.8789080040027053), (16.0, 2.886321027199865), (15.0, 2.904672103092176)] 2.8899670447649153
+extended 10s [(20.0, 2.921818304886081), (20.0, 2.929930767953903), (20.0, 2.9351764693473936)] 2.9289751807291258
+MNIST MLP CSV agrees with the article. No model inference done.

@@ -1,0 +1,17 @@
+model,axes,scale,accuracy_pct,original_agreement_pct
+mlp,original,1,96.57,100.0
+mlp,input,0.75,94.73,96.73
+mlp,input,0.5,80.01,80.81
+mlp,pixels,0.75,96.49,98.95
+mlp,pixels,0.5,96.13,98.3
+mlp,shuffled,0.75,93.91,95.41
+mlp,shuffled,0.5,77.53,78.15
+mlp,mid,0.75,83.07,84.04
+mlp,mid,0.5,35.42,35.62
+cnn,original,1,98.9,100.0
+cnn,pixels,0.75,79.66,79.7
+cnn,pixels,0.5,60.93,61.11
+cnn,channels,0.75,73.07,73.4
+cnn,channels,0.5,31.38,31.44
+cnn,kernels,0.8,97.55,97.88
+cnn,kernels,0.6,96.07,96.31
