@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" role="img" aria-labelledby="t d">
+<title id="t">The ranking flips with what you hold constant</title>
+<desc id="d">With equal characters, fixed width scores 2.9798, adaptive 3.0651 and scheduled 3.0686, so fixed width is lowest. Under an equal compute cap the order flips: adaptive 2.9455, scheduled 2.9565, fixed width 2.9798.</desc>
+<rect width="880" height="440" fill="#14120f"/>
+<rect width="880" height="104" fill="#26432c"/>
+<text x="32" y="50.0" font-family="Hahmlet,'Noto Serif KR','Noto Serif CJK KR',AppleMyungjo,Batang,Georgia,serif" font-size="29" font-weight="400" fill="#f2ede5" text-anchor="start">The ranking flips with what you hold constant</text>
+<text x="32" y="81.0" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif" font-size="16" font-weight="400" fill="#f2ede5" text-anchor="start">Mean test BPC over seeds 0–2. Lower on the chart means better predictions.</text>
+<text x="290" y="140.0" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif" font-size="18" font-weight="600" fill="#f2ede5" text-anchor="end">Equal characters</text>
+<text x="290" y="162.0" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif" font-size="15" font-weight="400" fill="#aea69b" text-anchor="end">1,784,576 each</text>
+<path d="M290 176V422" stroke="#37322c" stroke-width="1.5"/>
+<text x="590" y="140.0" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif" font-size="18" font-weight="600" fill="#f2ede5" text-anchor="start">Equal compute cap</text>
+<text x="590" y="162.0" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif" font-size="15" font-weight="400" fill="#aea69b" text-anchor="start">within 352.65 GFLOP</text>
+<path d="M590 176V422" stroke="#37322c" stroke-width="1.5"/>
+<path d="M290 346.0L590 346.0" stroke="#86b573" stroke-width="3.5" fill="none"/>
+<circle cx="290" cy="346.0" r="6.5" fill="#86b573" stroke="#86b573" stroke-width="2.5"/>
+<circle cx="590" cy="346.0" r="6.5" fill="#86b573" stroke="#86b573" stroke-width="2.5"/>
+<text x="272" y="352.0" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif" font-size="17" font-weight="600" fill="#f2ede5" text-anchor="end">Fixed width  2.9798</text>
+<text x="608" y="352.0" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif" font-size="17" font-weight="600" fill="#f2ede5" text-anchor="start">2.9798  Fixed width</text>
+<path d="M290 196.0L590 385.4" stroke="#aea69b" stroke-width="2.5" fill="none" stroke-dasharray="7 5"/>
+<circle cx="290" cy="196.0" r="6.5" fill="#14120f" stroke="#aea69b" stroke-width="2.5"/>
+<circle cx="590" cy="385.4" r="6.5" fill="#14120f" stroke="#aea69b" stroke-width="2.5"/>
+<text x="272" y="194.0" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif" font-size="17" font-weight="600" fill="#f2ede5" text-anchor="end">Scheduled  3.0686</text>
+<text x="608" y="388.4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif" font-size="17" font-weight="600" fill="#f2ede5" text-anchor="start">2.9565  Scheduled</text>
+<path d="M290 201.9L590 404.0" stroke="#ff6d4f" stroke-width="3.5" fill="none"/>
+<circle cx="290" cy="201.9" r="6.5" fill="#ff6d4f" stroke="#ff6d4f" stroke-width="2.5"/>
+<circle cx="590" cy="404.0" r="6.5" fill="#ff6d4f" stroke="#ff6d4f" stroke-width="2.5"/>
+<text x="272" y="219.9" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif" font-size="17" font-weight="600" fill="#f2ede5" text-anchor="end">Adaptive  3.0651</text>
+<text x="608" y="414.0" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif" font-size="17" font-weight="600" fill="#f2ede5" text-anchor="start">2.9455  Adaptive</text>
+</svg>
