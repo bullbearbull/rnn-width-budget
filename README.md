@@ -63,3 +63,7 @@ python pretrained.py
 - [독립 검토](review/findings.ko.md)와 [계산 기록](review/audit.txt)은 최초 자료 기준이다. 검토 스크립트는 `python review/audit.py 원본키트경로`로 실행한다. 해당 경로에 원본 CSV 세 개와 `datasets/characters.npz`가 필요하다.
 - `results/original/`은 원실험의 `lm.csv` 144행, `budget.csv` 69행, `pretrained.csv` 16행이다. `results/replay/`에는 같은 파일명으로 재실행한 기록과 고정 확장 연장분 `scheduled.csv`, 새 시드 `extra.csv`가 있다. 원래의 16구간 실험과 연장 실험은 같은 초기 궤적을 공유하므로 독립 표본으로 합치지 않는다.
 - 원실험 RNN 213행은 시간을 제외하고 정확히 일치했다. MNIST는 두 소수 자리로 저장한 16행이 일치했다. 재실행 환경은 Linux x86-64, Python 3.12.14, NumPy 2.3.5, OpenBLAS 0.3.30, Intel Xeon Platinum 8573C다. 일부 실행이 CPU를 공유했다. 속도 측정이 목적이면 다른 작업을 멈추고 실행 순서를 번갈아 여러 번 측정해야 한다.
+
+## 라이선스
+
+이 저장소의 실험 코드는 [MIT 라이선스](LICENSE)로 배포합니다. 실행 시 별도로 내려받는 데이터셋과 사전 학습 모델에는 각 제공자의 이용 조건이 적용됩니다.
