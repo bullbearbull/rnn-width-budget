@@ -1,0 +1,14 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "blas": [
+    [
+      "openblas",
+      "0.3.30",
+      "SkylakeX"
+    ]
+  ],
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "quota": "200000 100000",
+  "sample_interval_s": 0.05
+}

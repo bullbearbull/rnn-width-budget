@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>English</b> · <a href="README.ko.md">한국어</a><br>
-  <a href="https://bullbearbull.github.io/en/posts/rnn-width-budget/">Interactive article</a> · <a href="#check-the-numbers-in-one-command">Check the numbers</a> · <a href="#reproduce-the-experiment">Reproduce it</a> · <a href="review/findings.md">Independent review</a>
+  <a href="https://bullbearbull.github.io/en/posts/rnn-width-budget/">Interactive article</a> · <a href="#check-the-numbers-in-one-command">Check the numbers</a> · <a href="#reproduce-the-experiment">Reproduce it</a> · <a href="BENCHMARK.md">Memory and timing</a> · <a href="review/findings.md">Independent review</a>
 </p>
 
 A recurrent neural network (RNN) predicts the next character in a play by keeping a running summary of what it has read. The number of values in that summary is its hidden width. Should we train with 128 values from the start, or begin with 32 and double the width twice?
@@ -58,6 +58,22 @@ We used validation BPC to decide when to grow and to measure time to a target. W
 At **3.40 BPC**, adaptive widening cut matrix work from 66.13 to 21.53 GFLOP. Time fell only 15.1%. At **3.20 BPC**, it needed 68.2% as much matrix work as the fixed-width model but processed only 61.5% as many operations per second. Dividing those ratios gives 1.11 times the elapsed time.
 
 Here throughput is counted matrix work divided by total elapsed time. We did not isolate the costs of small matrices, Python loops or memory access. In a rerun on a shared CPU, the adaptive model reached 3.20 BPC 7.3% faster. Treat the timing in this repository as a record of specific runs.
+
+## Can two models train side by side with less memory?
+
+**Starting small saved memory early in training.** We ran the same six seeds again on a CPU, one model at a time. For each stopping point, we averaged the highest amount of RAM each process had used up to that point (peak RSS).
+
+| Stopping point | Fixed width | Adaptive | Memory saved |
+|---|---:|---:|---:|
+| Same 669,248 characters | 69.56 MiB | 56.56 MiB | 18.7% |
+| Validation BPC of 3.40 | 69.54 MiB | 60.60 MiB | 12.9% |
+| Compute cap | 69.56 MiB | 68.88 MiB | 1.0% |
+
+If both models train to completion, allow room for both at width 128. Running two adaptive models together raised the observed peak from 64.34 to 121.33 MiB compared with running them one at a time. This comparison uses proportional set size (PSS), which divides shared memory among the processes using it.
+
+The payoff was **getting both results 10.09 seconds sooner on average**. Each model took longer to train (35.68 seconds, up from 22.80), but the runs overlapped. The wait for both fell from 47.10 to 37.01 seconds, a 21.4% saving. Two fixed-width jobs finished together in 36.85 seconds. Both approaches supported concurrent training on this machine.
+
+See the [measurement guide and results for each seed pair](BENCHMARK.md) or run `python summarize_benchmark.py` to check the numbers from the saved logs.
 
 ## Check the numbers in one command
 
@@ -131,7 +147,7 @@ The single-layer NumPy tanh RNN uses FP32, batches of 64, Adam at 0.003, element
 
 Following the idea behind [Net2Net](https://arxiv.org/abs/1511.05641), each expansion duplicates incoming connections and splits outgoing weights so the two contributions add up to the original. The model checks that probabilities change by less than 0.00001 on a 256-character probe, then resets Adam and the validation history.
 
-For hidden width H, we estimate `6H(H + 65)` matrix FLOPs per training character and `2H(H + 65)` per validation character. The count includes the probes. Timing also includes input lookups, activations, softmax and optimizer updates. Both exclude the final test.
+For hidden width H, we estimate `6H(H + 65)` matrix FLOPs per training character and `2H(H + 65)` per validation character. The count includes the probes. Timing also includes input lookups, activations, softmax and optimizer updates. The final test counts only toward the time for both jobs to finish in the [concurrency benchmark](BENCHMARK.md).
 
 We ran the replication on Linux x86-64 with an Intel Xeon Platinum 8573C, Python 3.12.14, NumPy 2.3.5 and OpenBLAS 0.3.30.
 
@@ -145,6 +161,7 @@ We ran the replication on Linux x86-64 with an Intel Xeon Platinum 8573C, Python
 | [`run.py`](run.py) · [`prepare.py`](prepare.py) | Full training runs, data preparation |
 | [`analyze.py`](analyze.py) · [`chart.py`](chart.py) | Log checks and comparisons, chart drawing |
 | [`lm_check.py`](lm_check.py) · [`test_records.py`](test_records.py) | Gradient and widening checks, saved-record tests |
+| [`benchmark.py`](benchmark.py) · [`summarize_benchmark.py`](summarize_benchmark.py) | Measure memory and timing for paired runs and verify the logs |
 | [`pretrained.py`](pretrained.py) | MNIST weight-reduction experiment |
 | [`results/`](results) · [`figures/`](figures) · [`review/`](review) | Original and replay logs, figures, independent review |
 

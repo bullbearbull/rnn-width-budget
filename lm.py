@@ -70,7 +70,7 @@ def bpc(pair, w):
     return loss / y.size
 
 
-def run(seed, mode, checks=16, cap=None):
+def run(seed, mode, checks=16, cap=None, on_check=None):
     """Finish whole validation intervals only. cap is in integer matrix FLOPs."""
     if mode not in ("full", "adaptive", "scheduled"):
         raise ValueError(mode)
@@ -151,6 +151,8 @@ def run(seed, mode, checks=16, cap=None):
                     "",
                 ]
             )
+            if on_check is not None:
+                on_check(rows[-1])
     if not rows:
         raise ValueError("No complete interval fits")
     rows[-1][-1] = bpc(test, w)
