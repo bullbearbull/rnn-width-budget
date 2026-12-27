@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>English</b> · <a href="README.ko.md">한국어</a><br>
-  <a href="https://bullbearbull.github.io/en/posts/rnn-width-budget/">Interactive article</a> · <a href="#check-the-numbers-in-one-command">Check the numbers</a> · <a href="#reproduce-the-experiment">Reproduce it</a> · <a href="BENCHMARK.md">Memory and timing</a> · <a href="review/findings.md">Independent review</a>
+  <a href="https://bullbearbull.github.io/en/posts/rnn-width-budget/">Interactive article</a> · <a href="#check-the-numbers-in-one-command">Check the numbers</a> · <a href="#reproduce-the-experiment">Reproduce it</a> · <a href="BENCHMARK.md">Memory and timing</a> · <a href="SCALE.md">512-unit experiment</a> · <a href="review/findings.md">Independent review</a>
 </p>
 
 A recurrent neural network (RNN) predicts the next character in a play by keeping a running summary of what it has read. The number of values in that summary is its hidden width. Should we train with 128 values from the start, or begin with 32 and double the width twice?
@@ -74,6 +74,21 @@ If both models train to completion, allow room for both at width 128. Running tw
 The payoff was **getting both results 10.09 seconds sooner on average**. Each model took longer to train (35.68 seconds, up from 22.80), but the runs overlapped. The wait for both fell from 47.10 to 37.01 seconds, a 21.4% saving. Two fixed-width jobs finished together in 36.85 seconds. Both approaches supported concurrent training on this machine.
 
 See the [measurement guide and results for each seed pair](BENCHMARK.md) or run `python summarize_benchmark.py` to check the numbers from the saved logs.
+
+## What changes at 512 units and a longer prediction horizon?
+
+In `hello`, the model sees `h` and has to predict `o` before seeing `ell`. We raised the final parameter count from 33,217 to 329,281 and retrained all controls with the new settings. After 245,760 characters, a fixed-width model with 512 units scored 3.4758 test BPC for the next character and 4.6233 for the fourth character ahead.
+
+Here are the three-seed means for the harder task under a common compute cap.
+
+| Measurement | Fixed 512 | 128 → 256 → 512 |
+|---|---:|---:|
+| Peak RSS through 61,440 characters | 68.90 MiB | **49.87 MiB** |
+| Peak RSS through final validation | **68.90 MiB** | 72.13 MiB |
+| Training and validation time | 17.67 s | 16.48 s |
+| Test BPC | 4.6233 | 4.6158 |
+
+**Starting small saved 27.6% of peak memory early on, but raised the peak by 4.7% over the full run.** All three seeds showed that reversal. The growing model won on test BPC on two of three seeds. See [per-seed results and methods](SCALE.md) or check the logs offline with `python summarize_scale.py`.
 
 ## Check the numbers in one command
 
@@ -162,6 +177,7 @@ We ran the replication on Linux x86-64 with an Intel Xeon Platinum 8573C, Python
 | [`analyze.py`](analyze.py) · [`chart.py`](chart.py) | Log checks and comparisons, chart drawing |
 | [`lm_check.py`](lm_check.py) · [`test_records.py`](test_records.py) | Gradient and widening checks, saved-record tests |
 | [`benchmark.py`](benchmark.py) · [`summarize_benchmark.py`](summarize_benchmark.py) | Measure memory and timing for paired runs and verify the logs |
+| [`scale.py`](scale.py) · [`summarize_scale.py`](summarize_scale.py) | Run and verify the four-step prediction experiment |
 | [`pretrained.py`](pretrained.py) | MNIST weight-reduction experiment |
 | [`results/`](results) · [`figures/`](figures) · [`review/`](review) | Original and replay logs, figures, independent review |
 

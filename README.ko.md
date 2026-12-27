@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="README.md">English</a> · <b>한국어</b><br>
-  <a href="https://bullbearbull.github.io/posts/rnn-width-budget/">움직이는 그림으로 읽기</a> · <a href="#숫자-확인하기">숫자 확인하기</a> · <a href="#직접-재현하기">직접 재현하기</a> · <a href="BENCHMARK.ko.md">메모리와 시간</a> · <a href="review/findings.ko.md">독립 검토 보고서</a>
+  <a href="https://bullbearbull.github.io/posts/rnn-width-budget/">움직이는 그림으로 읽기</a> · <a href="#숫자-확인하기">숫자 확인하기</a> · <a href="#직접-재현하기">직접 재현하기</a> · <a href="BENCHMARK.ko.md">메모리와 시간</a> · <a href="SCALE.ko.md">폭 512 실험</a> · <a href="review/findings.ko.md">독립 검토 보고서</a>
 </p>
 
 셰익스피어 희곡을 읽고 다음 글자를 맞히는 순환신경망(RNN)을 학습했다. 앞에서 읽은 내용을 기억하는 데 처음부터 숫자 128개를 쓰는 방법이 있다. 32개로 시작해 학습 도중 64개, 128개로 늘려도 된다. 어느 쪽이 다음 글자를 더 잘 맞힐까?
@@ -74,6 +74,21 @@
 대신 **두 결과를 모두 받기까지 평균 10.09초를 아꼈다.** 한 모델의 학습 시간은 22.80초에서 35.68초로 늘었지만, 두 작업이 겹쳐서 둘 다 끝나기까지는 47.10초에서 37.01초로 21.4% 줄었다. 고정 폭도 동시에 돌리면 36.85초에 끝났다. 이 환경에서는 두 방식 모두 병렬 실행이 가능했다.
 
 [측정 방법과 시드 쌍별 결과](BENCHMARK.ko.md)에서 시간과 메모리를 어떻게 쟀는지 확인할 수 있다. 저장된 기록으로 다시 계산하려면 `python summarize_benchmark.py`를 실행한다.
+
+## 폭을 512로 키우고 네 번째 글자를 맞히면
+
+`hello`에서 `h`를 보고 중간의 `ell`을 모른 채 `o`를 맞히는 과제다. 최종 파라미터 수는 33,217개에서 329,281개로 늘렸다. 설정이 달라 비교 모델도 모두 새로 학습했다. 같은 245,760글자를 읽었을 때 고정 폭 512의 테스트 BPC는 다음 글자 예측에서 3.4758, 네 번째 글자 예측에서 4.6233이었다.
+
+네 번째 글자 예측에 같은 계산 한도를 적용해 시드 세 개로 비교했다.
+
+| 측정 항목 | 고정 폭 512 | 128 → 256 → 512 |
+|---|---:|---:|
+| 처음 61,440글자까지 최대 RSS | 68.90 MiB | **49.87 MiB** |
+| 마지막 검증까지 최대 RSS | **68.90 MiB** | 72.13 MiB |
+| 학습과 검증 시간 | 17.67초 | 16.48초 |
+| 테스트 BPC | 4.6233 | 4.6158 |
+
+**작게 시작하면 초반 메모리를 27.6% 아꼈지만 끝까지 학습할 때의 최댓값은 4.7% 늘었다.** 세 번 모두 같은 결과였다. 적응형이 테스트 BPC에서 앞선 건 세 번 중 두 번이다. [시드별 결과와 측정 방법](SCALE.ko.md)을 보거나 `python summarize_scale.py`로 재학습 없이 검산할 수 있다.
 
 ## 숫자 확인하기
 
@@ -162,6 +177,7 @@ NumPy로 단층 tanh RNN을 구현했다. FP32, 배치 크기 64, 학습률 0.00
 | [`analyze.py`](analyze.py) · [`chart.py`](chart.py) | 기록 검산과 비교, 차트 그리기 |
 | [`lm_check.py`](lm_check.py) · [`test_records.py`](test_records.py) | 기울기와 확장 검사, 저장된 기록 검사 |
 | [`benchmark.py`](benchmark.py) · [`summarize_benchmark.py`](summarize_benchmark.py) | 메모리와 병렬 학습 시간 측정, 기록 검산 |
+| [`scale.py`](scale.py) · [`summarize_scale.py`](summarize_scale.py) | 네 번째 글자 예측 실험과 메모리 기록 검산 |
 | [`pretrained.py`](pretrained.py) | MNIST 가중치 축소 실험 |
 | [`results/`](results) · [`figures/`](figures) · [`review/`](review) | 원실험과 재실행 기록, 그림, 독립 검토 |
 

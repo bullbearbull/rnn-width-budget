@@ -59,24 +59,37 @@ def grad(x, y, w):
     ]
 
 
-def bpc(pair, w):
+def bpc(pair, w, batch=256):
     x, y = pair
     loss = 0
-    for i in range(0, len(x), 256):
-        _, p = forward(x[i : i + 256], w)
-        loss -= np.log2(p[np.arange(len(p)), y[i : i + 256].T.ravel()] + 1e-30).sum(
+    for i in range(0, len(x), batch):
+        _, p = forward(x[i : i + batch], w)
+        loss -= np.log2(p[np.arange(len(p)), y[i : i + batch].T.ravel()] + 1e-30).sum(
             dtype=float
         )
     return loss / y.size
 
 
-def run(seed, mode, checks=16, cap=None, on_check=None):
+def run(
+    seed,
+    mode,
+    checks=16,
+    cap=None,
+    on_check=None,
+    *,
+    corpus=None,
+    max_width=128,
+    eval_batch=256,
+    learning_rate=0.003,
+    intervals=8,
+):
     """Finish whole validation intervals only. cap is in integer matrix FLOPs."""
     if mode not in ("full", "adaptive", "scheduled"):
         raise ValueError(mode)
+    training, validation, testing = corpus if corpus is not None else (train, val, test)
     rng = np.random.default_rng(seed)
     order = np.random.default_rng(100 + seed)
-    n = 128 if mode == "full" else 32
+    n = max_width if mode == "full" else max_width // 4
 
     def mat(i, j):
         return rng.normal(0, 1 / np.sqrt(i), (i, j)).astype("f")
@@ -87,14 +100,14 @@ def run(seed, mode, checks=16, cap=None, on_check=None):
     train_ops = valid_ops = chars = 0
     start = time.perf_counter()
     stopped = False
-    for epoch in range((checks + 7) // 8):
+    for epoch in range((checks + intervals - 1) // intervals):
         if stopped:
             break
-        for ids in np.array_split(order.permutation(len(train[0])), 8):
+        for ids in np.array_split(order.permutation(len(training[0])), intervals):
             if len(rows) == checks:
                 break
             plateau = len(hist) >= 3 and hist[-1] >= 0.95 * hist[-3]
-            if n < 128 and (
+            if n < max_width and (
                 (mode == "adaptive" and plateau)
                 or (mode == "scheduled" and len(rows) in (5, 10))
             ):
@@ -102,16 +115,18 @@ def run(seed, mode, checks=16, cap=None, on_check=None):
             else:
                 next_n = n
             extra = (
-                2 * train[0][:8].size * (n * (n + V) + next_n * (next_n + V))
+                2 * training[0][:8].size * (n * (n + V) + next_n * (next_n + V))
                 if next_n != n
                 else 0
             )
-            cost = (6 * len(ids) * T + 2 * val[0].size) * next_n * (next_n + V) + extra
+            cost = (6 * len(ids) * T + 2 * validation[0].size) * next_n * (
+                next_n + V
+            ) + extra
             if cap is not None and train_ops + valid_ops + cost > cap:
                 stopped = True
                 break
             if next_n != n:
-                probe = train[0][:8]
+                probe = training[0][:8]
                 p = forward(probe, w)[1]
                 w = grow(w, rng)
                 assert np.max(abs(forward(probe, w)[1] - p)) < 1e-5
@@ -124,8 +139,8 @@ def run(seed, mode, checks=16, cap=None, on_check=None):
             for j in range(0, len(ids), B):
                 ix = ids[j : j + B]
                 step += 1
-                lr = 0.003 * np.sqrt(1 - 0.999**step) / (1 - 0.9**step)
-                grads = grad(train[0][ix], train[1][ix], w)
+                lr = learning_rate * np.sqrt(1 - 0.999**step) / (1 - 0.9**step)
+                grads = grad(training[0][ix], training[1][ix], w)
                 for t, u, s, g in zip(w, m, v, grads):
                     np.clip(g, -1, 1, out=g)
                     u *= 0.9
@@ -133,10 +148,10 @@ def run(seed, mode, checks=16, cap=None, on_check=None):
                     s *= 0.999
                     s += 0.001 * g * g
                     t -= lr * u / (np.sqrt(s) + 1e-8)
-            hist.append(bpc(val, w))
+            hist.append(bpc(validation, w, eval_batch))
             chars += len(ids) * T
             train_ops += 6 * len(ids) * T * n * (n + V)
-            valid_ops += 2 * val[0].size * n * (n + V)
+            valid_ops += 2 * validation[0].size * n * (n + V)
             rows.append(
                 [
                     mode,
@@ -155,6 +170,6 @@ def run(seed, mode, checks=16, cap=None, on_check=None):
                 on_check(rows[-1])
     if not rows:
         raise ValueError("No complete interval fits")
-    rows[-1][-1] = bpc(test, w)
+    rows[-1][-1] = bpc(testing, w, eval_batch)
     print([r[3] for r in rows], rows[-1], flush=True)
     return rows
