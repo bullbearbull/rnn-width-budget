@@ -1,6 +1,7 @@
 __pycache__/
 .venv/
 datasets/
-runs/
+/runs/
 .ruff_cache/
 *.pyc
+studies/*/repeat*/

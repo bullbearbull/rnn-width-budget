@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>English</b> · <a href="README.ko.md">한국어</a><br>
-  <a href="https://bullbearbull.github.io/en/posts/rnn-width-budget/">Interactive article</a> · <a href="#check-the-numbers-in-one-command">Check the numbers</a> · <a href="#reproduce-the-experiment">Reproduce it</a> · <a href="BENCHMARK.md">Memory and timing</a> · <a href="SCALE.md">512-unit experiment</a> · <a href="review/findings.md">Independent review</a>
+  <a href="https://bullbearbull.github.io/en/posts/rnn-width-budget/">Interactive article</a> · <a href="#check-the-numbers-in-one-command">Check the numbers</a> · <a href="#reproduce-the-experiment">Reproduce it</a> · <a href="BENCHMARK.md">Memory and timing</a> · <a href="SCALE.md">512-unit experiment</a> · <a href="studies/README.md">Five follow-up studies</a> · <a href="review/findings.md">Independent review</a>
 </p>
 
 A recurrent neural network (RNN) predicts the next character in a play by keeping a running summary of what it has read. The number of values in that summary is its hidden width. Should we train with 128 values from the start, or begin with 32 and double the width twice?
@@ -13,6 +13,12 @@ A recurrent neural network (RNN) predicts the next character in a play by keepin
   <source media="(prefers-color-scheme: dark)" srcset="figures/ranking-dark.svg">
   <img alt="With equal characters, fixed width has the lowest test BPC at 2.9798. Under an equal compute cap the order flips: adaptive 2.9455, scheduled 2.9565, fixed width 2.9798." src="figures/ranking.svg" width="100%">
 </picture>
+
+## Predicting four characters ahead
+
+We tried training 10% of the model at a time and gradually untying groups of 256 recurrent weights. Computing each group once cut matrix work by 65.7%. Peak memory climbed back up when we untied every weight. Of the three policies tested at 1,440 updates, keeping width 32 was fastest and gave the lowest test error.
+
+[Results and reproduction instructions for all five studies](studies/) · [Follow-up article](https://bullbearbull.github.io/en/posts/rnn-resolution-trials/)
 
 ## Why the ranking changed
 

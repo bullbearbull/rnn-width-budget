@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="README.md">English</a> · <b>한국어</b><br>
-  <a href="https://bullbearbull.github.io/posts/rnn-width-budget/">움직이는 그림으로 읽기</a> · <a href="#숫자-확인하기">숫자 확인하기</a> · <a href="#직접-재현하기">직접 재현하기</a> · <a href="BENCHMARK.ko.md">메모리와 시간</a> · <a href="SCALE.ko.md">폭 512 실험</a> · <a href="review/findings.ko.md">독립 검토 보고서</a>
+  <a href="https://bullbearbull.github.io/posts/rnn-width-budget/">움직이는 그림으로 읽기</a> · <a href="#숫자-확인하기">숫자 확인하기</a> · <a href="#직접-재현하기">직접 재현하기</a> · <a href="BENCHMARK.ko.md">메모리와 시간</a> · <a href="SCALE.ko.md">폭 512 실험</a> · <a href="studies/README.ko.md">후속 실험 5편</a> · <a href="review/findings.ko.md">독립 검토 보고서</a>
 </p>
 
 셰익스피어 희곡을 읽고 다음 글자를 맞히는 순환신경망(RNN)을 학습했다. 앞에서 읽은 내용을 기억하는 데 처음부터 숫자 128개를 쓰는 방법이 있다. 32개로 시작해 학습 도중 64개, 128개로 늘려도 된다. 어느 쪽이 다음 글자를 더 잘 맞힐까?
@@ -13,6 +13,12 @@
   <source media="(prefers-color-scheme: dark)" srcset="figures/ranking.ko-dark.svg">
   <img alt="같은 문자 수를 읽히면 고정 폭의 테스트 BPC가 2.9798로 가장 낮다. 같은 연산 한도에서는 적응형 2.9455, 고정 일정 2.9565, 고정 폭 2.9798로 순서가 뒤집힌다." src="figures/ranking.ko.svg" width="100%">
 </picture>
+
+## 네 칸 뒤를 예측한 후속 실험
+
+한 번에 10%만 학습하는 방식부터 가중치 256개를 한 값으로 묶었다가 풀어 가는 방식까지 비교했다. 묶음마다 한 번만 계산하자 행렬곱이 65.7% 줄었다. 마지막에 전부 풀면 최대 메모리는 다시 커졌다. 1,440회 학습한 세 방식 중에는 폭 32를 유지한 모델이 가장 빠르고 예측 오차도 가장 작았다.
+
+[다섯 실험의 결과와 재현 방법](studies/README.ko.md) · [후속 글](https://bullbearbull.github.io/posts/rnn-resolution-trials/)
 
 ## 순위가 뒤집힌 이유
 
